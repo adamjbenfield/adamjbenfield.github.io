@@ -17,3 +17,70 @@
  * <script src="js/main.js"></script>
  */
 
+/* =========================
+   PROJECT IMAGE LIGHTBOX
+   ========================= */
+
+/**
+ * Opens project images in an enlarged modal overlay.
+ *
+ * Functionality:
+ * - Detects clicks on linked project images.
+ * - Displays the selected image in a modal dialog.
+ * - Closes using the X button, Escape key, or backdrop.
+ * - Prevents navigation to a separate browser tab.
+ *
+ * Uses the same lightbox for multiple project images.
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Find the lightbox elements in the HTML.
+  const lightbox = document.getElementById("image-lightbox");
+
+  // Stop if this page does not contain a lightbox.
+  if (!lightbox) {
+    return;
+  }
+
+  const lightboxImage = document.getElementById("lightbox-image");
+  const closeButton = lightbox.querySelector(".lightbox-close");
+
+  // Find all linked images inside project media figures.
+  const projectImages = document.querySelectorAll(".case-media a");
+
+  // Add a click listener to each project image.
+  projectImages.forEach((link) => {
+    const image = link.querySelector("img");
+
+    // Ignore links that do not contain an image.
+    if (!image) {
+      return;
+    }
+
+    link.addEventListener("click", (event) => {
+      // Stop the browser opening the image in a new tab.
+      event.preventDefault();
+
+      // Load the selected image into the lightbox.
+      lightboxImage.src = link.href;
+      lightboxImage.alt = image.alt;
+
+      // Open the modal overlay.
+      lightbox.showModal();
+    });
+  });
+
+  // Close the lightbox when the X button is clicked.
+  closeButton.addEventListener("click", () => {
+    lightbox.close();
+  });
+
+  // Close the lightbox when clicking outside the image.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+
+  // Escape key closing is handled automatically by <dialog>.
+});

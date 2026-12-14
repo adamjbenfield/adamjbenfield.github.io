@@ -1,0 +1,473 @@
+<!doctype html>
+
+<!--
+  CNC Milling Machine Controller | Project case study
+  -------------------------------------------------
+  This file holds the content of the CNC project page.
+  ../../css/style.css   : Shared design system and navigation
+  ../../css/project.css : Layout and components for project pages
+
+  Image panels are deliberately placeholders. Replace these with
+  genuine project photographs/screenshots when they are available.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Design and development of a three-axis CNC milling machine controller using a Raspberry Pi Pico, PCB design and embedded C firmware."
+    />
+    <title>CNC Milling Machine Controller | Adam Benfield</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/project.css" />
+  </head>
+
+  <body class="case-page">
+    <a class="case-skip" href="#main-content">Skip to content</a>
+
+    <!-- Reuses the same navigation classes as your homepage. -->
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html#home">Adam Benfield</a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Projects</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="case-container">
+      <div class="case-breadcrumb">
+        <a href="../../index.html#projects">← All projects</a>
+        <span aria-hidden="true">/</span>
+        <span>CNC Milling Machine Controller</span>
+      </div>
+
+      <!-- ====================================================
+           HERO: The first impression and primary media spot.
+           ==================================================== -->
+      <section class="case-hero" aria-labelledby="case-title">
+        <div class="case-hero-copy">
+          <p class="case-eyebrow">
+            CC2511 · Digital Logic &amp; Embedded Systems
+          </p>
+          <h1 id="case-title">CNC Milling Machine <span>Controller</span></h1>
+          <p class="case-lead">
+            A PCB-based controller and embedded firmware for three-axis motion,
+            manual jogging and a subset of G-code commands.
+          </p>
+          <div class="case-chips" aria-label="Project details">
+            <span>2026</span><span>University team project</span
+            ><span>PCB + Firmware</span>
+          </div>
+          <div class="case-actions">
+            <a class="case-button case-button-primary" href="#overview"
+              >Explore the project ↓</a
+            >
+            <a class="case-button case-button-outline" href="#testing"
+              >Testing &amp; results</a
+            >
+          </div>
+        </div>
+        <figure class="case-media case-hero-media">
+          <div
+            class="case-media-blank"
+            role="img"
+            aria-label="Placeholder for an actual photograph of the CNC milling machine"
+          >
+            <span class="case-media-kicker">PROJECT IMAGE / 01</span>
+            <span class="case-media-symbol" aria-hidden="true">⌗</span>
+            <strong>CNC machine photograph</strong>
+            <small>Actual build or demonstration photo to be added</small>
+          </div>
+          <figcaption>
+            Replace this panel with your own photograph of the CNC machine.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Quick reference, not invented performance claims. -->
+      <div class="case-specs" aria-label="Technical overview">
+        <div>
+          <span>Microcontroller</span
+          ><strong>RP2040 / Raspberry Pi Pico</strong>
+        </div>
+        <div>
+          <span>Motion control</span><strong>3 axes · STEP / DIR</strong>
+        </div>
+        <div><span>Motor drivers</span><strong>3 × DRV8825</strong></div>
+        <div><span>Spindle</span><strong>PWM-controlled output</strong></div>
+      </div>
+
+      <nav class="case-toc" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#testing">Testing</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+
+      <!-- ====================================================
+           OVERVIEW: Scope, responsibilities and system concept.
+           ==================================================== -->
+      <section class="case-section" id="overview">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">01 / OVERVIEW</p>
+          <h2>Connecting software to real motion.</h2>
+        </div>
+        <div class="case-two-col">
+          <div>
+            <h3>The challenge</h3>
+            <p>
+              Develop and test a control system for an existing three-axis CNC
+              milling machine. The controller needed to provide manual movement,
+              spindle control and command-driven positioning through a serial
+              terminal.
+            </p>
+            <p>
+              The CNC machine and underlying circuit design were supplied as
+              part of the university assignment. I completed all PCB track
+              routing in KiCad and assembled my own controller board. Firmware
+              development and system integration were carried out as a team.
+            </p>
+          </div>
+          <div class="case-callout">
+            <span class="case-callout-label">My contribution</span>
+            <p>
+              I personally routed the entire controller PCB in KiCad and
+              assembled my own board. My main firmware contributions were G-code
+              functionality, the serial terminal interface, debugging and
+              integration of the software modules.
+            </p>
+            <small
+              >Team project; individual contributions are identified rather than
+              claiming the complete build as solo work.</small
+            >
+          </div>
+        </div>
+
+        <div class="case-flow" aria-label="Simplified system flow">
+          <div>
+            <span>01</span><strong>Serial input</strong
+            ><small>Jogging / G-code</small>
+          </div>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <div>
+            <span>02</span><strong>Firmware</strong
+            ><small>Parser + machine state</small>
+          </div>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <div>
+            <span>03</span><strong>Hardware layer</strong
+            ><small>GPIO / step pulses / PWM</small>
+          </div>
+          <span class="case-flow-arrow" aria-hidden="true">→</span>
+          <div>
+            <span>04</span><strong>Machine outputs</strong
+            ><small>X / Y / Z + spindle</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           HARDWARE: Real photographs and PCB views go here.
+           ==================================================== -->
+      <section class="case-section" id="hardware">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">02 / HARDWARE</p>
+          <h2>PCB layout, assembly and testing.</h2>
+          <p>
+            A Raspberry Pi Pico generates control signals for three DRV8825
+            stepper-driver stages and a separate spindle switching stage. The
+            PCB also handles power distribution and provides connections for
+            debugging.
+          </p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <div
+              class="case-media-blank"
+              role="img"
+              aria-label="Placeholder for photograph of assembled CNC controller PCB"
+            >
+              <span class="case-media-kicker">PROJECT IMAGE / 02</span>
+              <span class="case-media-symbol" aria-hidden="true">▤</span>
+              <strong>Assembled controller PCB</strong>
+              <small>Photograph to be added</small>
+            </div>
+            <figcaption>
+              My assembled controller board, showing the Pico, drivers and
+              connectors.
+            </figcaption>
+          </figure>
+          <!-- Completed PCB routing in KiCad -->
+          <figure class="case-media">
+            <a
+              href="../../images/projects/CNC_PCB_Design.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View full-size CNC controller PCB layout"
+            >
+              <img
+                class="case-media-image"
+                src="../../images/projects/CNC_PCB_Design.png"
+                alt="Completed CNC controller PCB layout in KiCad, showing copper tracks, ground planes and motor driver connections."
+                loading="lazy"
+              />
+            </a>
+
+            <figcaption>
+              My completed PCB routing in KiCad. The circuit schematic was
+              supplied, but I personally routed the entire board, including
+              power distribution, stepper motor connections and signal tracks.
+              Click the image to view the full-resolution layout.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="case-detail-grid">
+          <article class="case-detail">
+            <h3>My PCB routing work</h3>
+            <p>
+              I routed the entire PCB in KiCad from the supplied circuit design.
+              Higher-current motor and 12 V supply connections required wider
+              tracks than low-current logic signals; copper ground zones were
+              present on both layers.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Debug access</h3>
+            <p>
+              Accessible debug and serial connections helped isolate whether
+              faults arose in hardware, firmware or their interface.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           FIRMWARE: Modules and operator-facing functionality.
+           ==================================================== -->
+      <section class="case-section" id="firmware">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">03 / FIRMWARE</p>
+          <h2>Modular embedded C architecture.</h2>
+          <p>
+            The implementation separates operator input, command parsing,
+            machine state and hardware-level control rather than putting all
+            logic in one file.
+          </p>
+        </div>
+        <div class="case-module-grid">
+          <div>
+            <code>main.c</code><span>Startup and operating-mode selection</span>
+          </div>
+          <div><code>manual.c</code><span>Direct axis jogging</span></div>
+          <div>
+            <code>command.c</code><span>Command buffering and execution</span>
+          </div>
+          <div>
+            <code>parser.c</code><span>G-code command interpretation</span>
+          </div>
+          <div>
+            <code>machine.c</code
+            ><span>Machine state and movement routines</span>
+          </div>
+          <div>
+            <code>mmhal.c</code><span>GPIO, step pulses and spindle PWM</span>
+          </div>
+        </div>
+        <div class="case-two-col case-modes">
+          <article class="case-detail">
+            <span class="case-mini-label">MODE A</span>
+            <h3>Manual control</h3>
+            <p>
+              Serial keyboard input provides immediate control of X, Y and Z
+              jogging, along with spindle adjustments for setup and testing.
+            </p>
+          </article>
+          <article class="case-detail">
+            <span class="case-mini-label">MODE B</span>
+            <h3>G-code command mode</h3>
+            <p>
+              A command parser supports a defined subset of positioning, dwell,
+              coordinate-mode and spindle commands, including M3 and M5.
+            </p>
+          </article>
+        </div>
+        <figure class="case-media case-terminal-media">
+          <div
+            class="case-media-blank"
+            role="img"
+            aria-label="Placeholder for serial terminal screenshot showing the CNC user interface"
+          >
+            <span class="case-media-kicker">PROJECT IMAGE / 04</span>
+            <span class="case-media-symbol" aria-hidden="true">&gt;_</span>
+            <strong>Serial terminal interface</strong>
+            <small>Screenshot of manual or G-code mode to be added</small>
+          </div>
+          <figcaption>
+            Operator interface and command feedback, once a genuine screenshot
+            is available.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ====================================================
+           TESTING: Avoid unverified metrics or claims.
+           ==================================================== -->
+      <section class="case-section" id="testing">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">04 / TESTING &amp; RESULTS</p>
+          <h2>Testing the controller as a system.</h2>
+          <p>
+            Testing progressed from board and connection checks to firmware
+            behaviour on the physical machine.
+          </p>
+        </div>
+        <div class="case-timeline">
+          <div>
+            <span>01</span>
+            <div>
+              <h3>PCB verification</h3>
+              <p>
+                Checked routing and connectivity in KiCad, followed by
+                multimeter checks for likely wiring and assembly faults.
+              </p>
+            </div>
+          </div>
+          <div>
+            <span>02</span>
+            <div>
+              <h3>Motor and spindle behaviour</h3>
+              <p>
+                Used serial control to check stepper movement on the three axes
+                and spindle PWM response.
+              </p>
+            </div>
+          </div>
+          <div>
+            <span>03</span>
+            <div>
+              <h3>Firmware integration</h3>
+              <p>
+                Tested command handling, machine state and G-code behaviour
+                alongside the hardware, including limits and coordinate
+                handling.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="case-note">
+          <strong>Demonstration media:</strong> add a genuine clip of the
+          machine moving or executing commands here when available. No video or
+          performance figures are claimed until documented.
+        </div>
+      </section>
+
+      <!-- ====================================================
+           REFLECTION: Real engineering judgement and scope.
+           ==================================================== -->
+      <section class="case-section" id="reflection">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">05 / REFLECTION</p>
+          <h2>What I learned and what comes next.</h2>
+        </div>
+        <div class="case-detail-grid">
+          <article class="case-detail">
+            <h3>Communicate consistently</h3>
+            <p>
+              The project reinforced how important regular communication is when
+              team members are developing interdependent parts of a system. In
+              future, I would arrange short, frequent progress check-ins and
+              communicate blockers and interface changes earlier.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Test incrementally</h3>
+            <p>
+              One area I want to improve is testing each hardware and firmware
+              stage as soon as it is ready, rather than allowing multiple
+              changes to accumulate before integration. More frequent checks
+              would make faults easier to isolate and reduce last-minute
+              debugging.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Debug systematically</h3>
+            <p>
+              PCB checks, serial feedback and development-board debugging helped
+              distinguish electrical issues from software faults. This
+              reinforced the value of a structured approach to troubleshooting.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Keep firmware modular</h3>
+            <p>
+              Separating parsing, machine state and the hardware abstraction
+              layer made the code easier to test and less fragile during
+              integration.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Improve motion planning</h3>
+            <p>
+              The educational firmware uses simpler movement routines.
+              Coordinated multi-axis interpolation would be a valuable next step
+              for more faithful CNC paths.
+            </p>
+          </article>
+          <article class="case-detail">
+            <h3>Add protection and feedback</h3>
+            <p>
+              More complete end-stop handling, fault monitoring and clearly
+              labelled hardware test points would make the system more robust.
+            </p>
+          </article>
+        </div>
+        <div class="case-end">
+          <p>
+            <strong>Project scope:</strong> a university-level controller
+            prototype, not an industrial CNC control system.
+          </p>
+          <a href="../../index.html#projects">← Back to featured projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="case-footer">
+      <span>Adam Benfield · Engineering Portfolio</span>
+      <a href="../../index.html#contact">Contact</a>
+    </footer>
+    <!-- =========================
+     IMAGE LIGHTBOX
+     Displays project images in an enlarged overlay.
+
+     The image and its description are updated by JavaScript
+     when a visitor clicks a project image.
+     ========================= -->
+
+    <dialog
+      class="image-lightbox"
+      id="image-lightbox"
+      aria-label="Expanded project image"
+    >
+      <div class="lightbox-content">
+        <!-- Close button -->
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="Close enlarged image"
+        >
+          &times;
+        </button>
+
+        <!-- Enlarged image -->
+        <img class="lightbox-image" id="lightbox-image" src="" alt="" />
+      </div>
+    </dialog>
+    <!-- Main website JavaScript -->
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

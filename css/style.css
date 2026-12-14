@@ -176,15 +176,6 @@ a {
    BUTTONS
    ========================= */
 
-.button {
-  display: inline-block;
-
-  padding: 12px 20px;
-
-  border: 1px solid #444b55;
-  border-radius: 6px;
-}
-
 .primary-button {
   background-color: var(--accent);
   border-color: var(--accent);
