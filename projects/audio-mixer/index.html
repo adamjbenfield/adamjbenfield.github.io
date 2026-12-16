@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Building and testing a BC547 microphone preamp, J113 audio mixer and two-transistor speaker amplifier at James Cook University." />
+    <style>
+      .case-hero .case-media-image, .wide-model .case-media-image { aspect-ratio: auto; }
+      .case-media figcaption { line-height: 1.55; color: #adb9c8; font-size: 14px; }
+      .case-section { padding: 64px 0; }
+      .case-two-col p + p { margin-top: 16px; }
+      .case-hero h1 span { display: block; }
+      .image-lightbox { margin: auto; }
+      .case-chips .progress { color: #ffd188; border-color: #815b30; }
+      .case-section-heading { margin-bottom: 26px; }
+      .case-specs strong { overflow-wrap: anywhere; }
+      .case-section p { color: var(--text-secondary); }
+      .case-section .case-eyebrow { color: var(--accent); }
+      .case-gallery { margin-top: 24px; }
+      .case-callout { margin-top: 26px; }
+    </style>
+    <title>Audio Mixer &amp; Amplifier | Adam Benfield</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/project.css" />
+  </head>
+  <body class="case-page">
+    <a class="case-skip" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html#home">Adam Benfield</a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Projects</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" class="case-container">
+      <div class="case-breadcrumb">
+        <a href="../../index.html#projects">← All projects</a> / Audio Mixer &amp; Amplifier
+      </div>
+      <section class="case-hero" aria-labelledby="case-title">
+        <div class="case-hero-copy">
+          <p class="case-eyebrow">EE2300 · Electronics and Circuit Design</p>
+          <h1 id="case-title">Audio Mixer <span>&amp; Amplifier</span></h1>
+          <p class="case-lead">
+            I built a three-stage circuit to mix a microphone with an auxiliary audio source.
+            I’ve measured the preamp gain and tested each mixer input separately.
+            I still need to test them together through the speaker amplifier.
+          </p>
+          <div class="case-chips">
+            <span class="progress">In progress</span><span>2026</span><span>KiCad</span><span>LTspice</span>
+          </div>
+          <div class="case-actions">
+            <a class="case-button case-button-primary" href="#preamp">View measurements ↓</a>
+            <a class="case-button case-button-outline" href="#output">Explore clipping</a>
+          </div>
+        </div>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/preamp.jpeg">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/preamp.jpeg" alt="Assembled microphone preamplifier" />
+            </a>
+            <figcaption>I designed this through-hole PCB in KiCad for the first stage of the mixer.</figcaption>
+          </figure>
+      </section>
+      <div class="case-specs">
+        <div><span>Microphone preamp</span><strong>BC547 · 5 V</strong></div>
+        <div><span>Two-channel mixer</span><strong>J113 JFET · 12 V</strong></div>
+        <div><span>Output stage</span><strong>Two transistors · 5 V</strong></div>
+        <div><span>Speaker load</span><strong>16 Ω · simulated</strong></div>
+      </div>
+      <nav class="case-toc" aria-label="On this page">
+        <a href="#preamp">Preamp</a><a href="#mixer">Mixer</a>
+        <a href="#output">Output stage</a><a href="#integration">Next tests</a>
+      </nav>
+
+      <section class="case-section" id="preamp">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">01 / Microphone preamp</p>
+          <h2>From LTspice to the test bench</h2>
+          <p>I modelled the BC547B as a common-emitter amplifier on a 5 V supply.
+            Before testing it with audio, I checked the DC operating point.
+            LTspice predicted 1.895 V between collector and emitter. I measured
+            1.848 V on the breadboard and 1.854 V on the finished PCB.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/preamp-model.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/preamp-model.png" alt="LTspice schematic of the BC547B preamp with a split emitter resistor" loading="lazy" />
+            </a>
+            <figcaption>C1 bypasses the 33 Ω resistor at audio frequencies. The unbypassed 220 Ω resistor helps set the gain, while both resistors contribute to DC bias.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/layout.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/layout.png" alt="KiCad routing and through-hole footprints for the preamp" loading="lazy" />
+            </a>
+            <figcaption>I kept the original PCB layout as I refined the component values. Some printed values on the board reflect the earlier revision.</figcaption>
+          </figure>
+        </div>
+        <div class="case-two-col" style="margin-top: 36px">
+          <div>
+            <h3>Getting a repeatable input</h3>
+            <p>Speech and whistles gave inconsistent readings. While tracing the signal, I found a coupling capacitor connected to the wrong point. I corrected the wiring and used a 1 kHz sine wave to test the breadboard.</p>
+            <p>I used the voltage measured at the input for the gain calculation. The generator was set to 50 mV peak-to-peak, but the scope showed 109 mV peak-to-peak with the 20 kΩ load.</p>
+          </div>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/bench.jpeg">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/bench.jpeg" alt="Breadboard connected to a function generator, power supply and oscilloscope" loading="lazy" />
+            </a>
+            <figcaption>Breadboard test setup. I monitored the input and output on separate oscilloscope channels.</figcaption>
+          </figure>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/transient.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/transient.png" alt="LTspice waveforms showing a larger, inverted output in green and the input in blue" loading="lazy" />
+            </a>
+            <figcaption>LTspice · At 1 kHz, the blue input peaks at about 25 mV and the green output swings about 125 mV in the opposite direction. That gives a gain near −5 V/V.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/gain.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/gain.png" alt="Oscilloscope traces for the preamp input and inverted output" loading="lazy" />
+            </a>
+            <figcaption>With a 20 kΩ load, the input measured 109 mV peak-to-peak (green) and the output measured 510 mV peak-to-peak (yellow).</figcaption>
+          </figure>
+        </div>
+        <p class="case-note">The two tests used different input levels. To compare them, I looked at the output-to-input voltage ratio and checked whether the output inverted. The scope channels also use different vertical scales.</p>
+        <div class="case-detail-grid">
+          <article class="case-detail">
+            <h3>Breadboard gain</h3>
+            <p>The output inverted, as expected for a common-emitter stage. Dividing 510 mV by 109 mV and accounting for inversion gave a gain of −4.68 V/V. With a 10 kΩ load, I measured −4.49 V/V.</p>
+          </article>
+          <article class="case-detail">
+            <h3>PCB measurements</h3>
+            <p>With the microphone fitted, the strongest recorded signal reached 0.4 V peak, short of my 1 V peak target. I haven’t isolated the cause yet.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" id="mixer">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">02 / J113 mixer</p>
+          <h2>Tracking down a pinout error</h2>
+        </div>
+        <div class="case-two-col">
+          <div>
+            <p>The mixer’s DC voltages were well off the LTspice predictions. I checked the voltage drops across the resistors and realised I’d used the pin positions on the schematic symbol to wire the physical J113.</p>
+            <p>After I corrected the connections, the drain-to-source voltage measured 6.260 V. LTspice predicted 6.271 V.</p>
+            <p>I then tested each input separately. The microphone channel produced 1.26 V peak-to-peak at about 1 kHz and the auxiliary channel produced 1.31 V peak-to-peak at 180 Hz. Neither trace showed obvious clipping.</p>
+          </div>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/mixer.jpeg">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/mixer.jpeg" alt="J113 mixer on a breadboard with two blue potentiometers" loading="lazy" />
+            </a>
+            <figcaption>Each input has its own level control before the signals meet at the mixer.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="output">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">03 / Output stage · LTspice simulation</p>
+          <h2>Why the mix clipped at full volume</h2>
+          <p>Driving 16 Ω at 0.5 V peak requires 31.25 mA peak. I used one transistor for voltage gain and a second as an emitter follower to supply the speaker current. I simulated the mixer and output stage together, using an ideal source in place of the preamp.</p>
+        </div>
+          <figure class="case-media wide-model">
+            <a href="../../images/projects/audio-mixer/mixer-output.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/mixer-output.png" alt="LTspice circuit linking the J113 mixer to a two-transistor output stage and 16 Ω load" loading="lazy" />
+            </a>
+            <figcaption>The 1 µF coupling capacitor C5 passes the mixed signal from the 12 V mixer to the 5 V amplifier while keeping their DC bias voltages separate. Select the schematic to enlarge it.</figcaption>
+          </figure>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/full.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/full.png" alt="Simulated output clipping with both inputs at maximum" loading="lazy" />
+            </a>
+            <figcaption>Both controls at 100% · 1.608 V peak-to-peak. The output transistor current fell to nearly zero during part of the cycle, clipping the waveform.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/reduced.png">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/reduced.png" alt="Simulated output with both input controls reduced" loading="lazy" />
+            </a>
+            <figcaption>Both controls near 70% · 1.320 V peak-to-peak. The minimum transistor current rose to 6.01 mA and the visible clipping disappeared.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Update this section and the project status after bench testing. -->
+      <section class="case-section" id="integration">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">04 / Integration · In progress</p>
+          <h2>What remains to test</h2>
+        </div>
+        <div class="case-two-col">
+          <figure class="case-media">
+            <a href="../../images/projects/audio-mixer/system.jpeg">
+              <img class="case-media-image" src="../../images/projects/audio-mixer/system.jpeg" alt="Microphone PCB connected to the breadboard mixer and output amplifier" loading="lazy" />
+            </a>
+            <figcaption>All three stages connected before power-up. The 5 V and 12 V supplies share a common ground.</figcaption>
+          </figure>
+          <div>
+            <h3>Speaker output</h3>
+            <p>I’ve assembled the output stage but haven’t powered the full circuit. My next step is to check the output stage’s DC bias, then measure its output across a 16 Ω load.</p>
+            <h3>Both channels together</h3>
+            <p>I’ll feed a different tone into each input and check for both frequencies at the output. Then I’ll increase both levels to see where the hardware starts clipping and compare that with LTspice.</p>
+          </div>
+        </div>
+        <div class="case-end">
+          <a href="../ac-dc-power-supply/index.html">Related project · AC-to-DC Power Supply</a>
+          <a href="../../index.html#projects">Back to featured projects ↑</a>
+        </div>
+      </section>
+    </main>
+    <footer class="case-footer"><span>Adam Benfield · Engineering Portfolio</span><a href="../../index.html#contact">Contact</a></footer>
+    <dialog class="image-lightbox" id="image-lightbox" aria-label="Expanded project image">
+      <div class="lightbox-content">
+        <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+        <img class="lightbox-image" id="lightbox-image" alt="" />
+      </div>
+    </dialog>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>
