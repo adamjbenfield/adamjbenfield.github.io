@@ -112,7 +112,21 @@ a {
 .hero {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 120px 32px 140px;
+  padding: clamp(52px, 6vw, 76px) 32px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-signal {
+  width: 100%;
+  height: auto;
+}
+
+.hero-label,
+.projects-section .section-label {
+  margin: 0;
 }
 
 .hero-label,
@@ -126,50 +140,24 @@ a {
 }
 
 .hero h1 {
-  margin: 10px 0 20px;
-
-  font-size: clamp(52px, 8vw, 100px);
-  line-height: 1;
+  margin: 14px 0 18px;
+  font-size: clamp(44px, 6.9vw, 86px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
 }
 
 .hero-description {
-  max-width: 700px;
-
-  font-size: 20px;
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 20px);
   color: var(--text-secondary);
-}
-
-.hero-subtext {
-  margin-top: 12px;
-
-  color: var(--text-muted);
-  font-size: 16px;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 16px;
-
-  margin-top: 36px;
-}
-
-.hero-interests {
-  display: flex;
   flex-wrap: wrap;
-
   gap: 12px;
-
-  margin-top: 40px;
-}
-
-.hero-interests span {
-  padding: 6px 12px;
-
-  border: 1px solid var(--border);
-  border-radius: 20px;
-
-  color: var(--text-secondary);
-  font-size: 13px;
+  margin-top: 28px;
 }
 
 /* =========================
@@ -237,6 +225,17 @@ a {
   font-size: 40px;
 }
 
+.projects-section {
+  border-top: 1px solid #24282e;
+  padding-top: 52px;
+}
+
+.projects-section h2 {
+  margin: 8px 0 0;
+  font-size: clamp(30px, 3.3vw, 40px);
+  line-height: 1.2;
+}
+
 .project-grid {
   display: grid;
 
@@ -244,7 +243,7 @@ a {
 
   gap: 24px;
 
-  margin-top: 48px;
+  margin-top: 32px;
 }
 
 .project-card {
@@ -335,6 +334,20 @@ a {
    MOBILE / SMALL SCREENS
    ========================= */
 
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-signal {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 9.8vw, 72px);
+  }
+}
+
 @media (max-width: 700px) {
   .navbar {
     padding: 20px;
@@ -345,7 +358,16 @@ a {
   }
 
   .hero {
-    padding: 80px 20px 100px;
+    padding: 44px 20px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+  }
+
+  .hero-buttons .button {
+    padding: 10px 15px;
   }
 
   .projects-section,
@@ -354,7 +376,24 @@ a {
     padding: 70px 20px;
   }
 
+  .projects-section {
+    padding-top: 36px;
+  }
+
   .project-grid {
+    margin-top: 24px;
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .home-page .navbar {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .home-page .nav-links {
+    font-size: 14px;
+    gap: 12px;
   }
 }

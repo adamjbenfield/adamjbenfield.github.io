@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" y="20" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke="#5a93ca" stroke-opacity=".36"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".48" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge"><rect width="480" height="280" fill="url(#fade)"/></mask>
+    <path id="trace" d="M0 140 c29 -87 51 -87 80 0 s51 87 80 0 51 -87 80 0 51 87 80 0 51 -87 80 0 51 87 80 0"/>
+  </defs>
+  <g mask="url(#edge)">
+    <rect width="480" height="280" fill="url(#grid)"/>
+    <path d="M0 140H480M240 0V280" stroke="#669bc8" stroke-opacity=".57" stroke-dasharray="3 4"/>
+    <use href="#trace" stroke="#68baff" stroke-width="9" opacity=".06"/>
+    <use href="#trace" stroke="#68baff" stroke-width="2.5"/>
+    <g stroke="#a4d7ff" stroke-width="2" fill="#0d0f12">
+      <circle cx="200" cy="74.75" r="4"/>
+      <circle cx="280" cy="205.25" r="4"/>
+    </g>
+  </g>
+</svg>
