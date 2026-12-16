@@ -34,6 +34,16 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Keep the first year visible and extend the range each January.
+  const years = document.getElementById("copyright-years");
+  if (years) {
+    const firstYear = Number(years.textContent);
+    const currentYear = new Date().getFullYear();
+    if (currentYear > firstYear) {
+      years.textContent = firstYear + "–" + currentYear;
+    }
+  }
+
   // Find the lightbox elements in the HTML.
   const lightbox = document.getElementById("image-lightbox");
 

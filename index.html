@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body class="home-page">
+  <body class="home-page" id="top">
     <!-- =========================
          NAVIGATION
          Main menu displayed at the top of the website.
@@ -36,6 +36,7 @@
         <div class="nav-links">
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -160,35 +161,111 @@
         </div>
       </section>
 
-      <!-- =========================
-             ABOUT
-             Short professional introduction.
-             ========================= -->
-      <section class="about-section" id="about">
-        <p class="section-label">About</p>
-
-        <h2>Engineering, electronics and making things work.</h2>
-
-        <p>
-          I'm an Electrical Engineering student at James Cook University with
-          interests in embedded systems, electronics, robotics and control. I
-          enjoy developing practical projects that combine hardware, software
-          and engineering analysis.
-        </p>
+      <!-- About -->
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <p class="section-label">About me</p>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2 id="about-title">From music to electronics</h2>
+            <p>
+              I play guitar and produce music, so I’ve spent a lot of time
+              thinking about how things sound. Building a microphone preamp
+              gave me a chance to follow that signal through a circuit and
+              see what each stage was doing on the oscilloscope.
+            </p>
+            <p>
+              I enjoy the detective work when a circuit behaves differently
+              from the simulation. On my audio mixer, checking the DC voltages
+              led me to a wiring mistake I’d missed just looking at the board.
+            </p>
+            <p>
+              Alongside my studies, I work on live events as an AV technician
+              in Cairns. I’m keen to take my electronics and programming
+              experience further into robotics and embedded control.
+            </p>
+          </div>
+          <dl class="background-list">
+            <div>
+              <dt>Studying</dt>
+              <dd>Bachelor of Engineering (Honours)
+                <span>Electrical and Electronic Engineering</span>
+                <span>James Cook University, Cairns</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Working</dt>
+              <dd>AV Technician<span>Cairns Convention Centre</span></dd>
+            </div>
+            <div>
+              <dt>Training</dt>
+              <dd>Certificate II in Electrotechnology
+                <span>Certificates III and IV in Music</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
-      <!-- =========================
-             CONTACT
-             Links to professional profiles and contact methods.
-             ========================= -->
-      <section class="contact-section" id="contact">
+      <!-- Each skill links to an example in a project. -->
+      <section class="skills-section" id="skills" aria-labelledby="skills-title">
+        <p class="section-label">Skills</p>
+        <h2 id="skills-title">Tools and techniques</h2>
+        <div class="skill-grid">
+          <article class="skill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28">
+              <path d="M3 7h5v10H3z M16 7h5v10h-5z M8 10h8 M8 14h8 M5 7V3 M19 17v4" />
+            </svg>
+            <h3>PCB design and assembly</h3>
+            <p>I use KiCad for schematic capture and board layout, then solder the through-hole components and check continuity.</p>
+            <a href="projects/ac-dc-power-supply/index.html#build">See the power supply PCB →</a>
+          </article>
+          <article class="skill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28">
+              <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18" />
+            </svg>
+            <h3>Embedded programming</h3>
+            <p>I write embedded C for the Raspberry Pi Pico. On our CNC controller, I worked on serial commands, G-code handling and firmware integration.</p>
+            <a href="projects/cnc-milling-machine/index.html#firmware">Explore the CNC firmware →</a>
+          </article>
+          <article class="skill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28">
+              <path d="M2 12h4l3-8 5 16 3-8h5" />
+            </svg>
+            <h3>Circuit simulation</h3>
+            <p>I use LTspice to check bias points and compare component values. For my power supply, I tested six combinations to see how they affected ripple.</p>
+            <a href="projects/ac-dc-power-supply/index.html#design">Compare the LTspice results →</a>
+          </article>
+          <article class="skill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28">
+              <path d="M2 5h20v14H2z M5 12h3l2-4 4 8 2-4h3 M9 22h6" />
+            </svg>
+            <h3>Testing and fault-finding</h3>
+            <p>I use a multimeter to check DC bias, then a function generator and oscilloscope to measure gain and trace signals through a circuit.</p>
+            <a href="projects/audio-mixer/index.html#preamp">See the preamp measurements →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <p class="section-label">Contact</p>
-
-        <h2>Get in touch</h2>
-
-        <a href="https://github.com/adamjbenfield"> GitHub </a>
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="contact-copy">
+          I’m based in Cairns, Queensland, and I’m interested in industry
+          experience and collaborative projects in electronics, embedded
+          systems and robotics.
+        </p>
+        <div class="contact-links">
+          <a class="button primary-button" href="https://www.linkedin.com/in/adam-benfield/">Connect on LinkedIn ↗</a>
+          <a class="button secondary-button" href="https://github.com/adamjbenfield">GitHub ↗</a>
+        </div>
       </section>
     </main>
+
+    <footer class="home-footer">
+      <span>© <span id="copyright-years">2026</span> Adam Benfield</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
 
     <script src="js/main.js"></script>
   </body>
