@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Design, simulation, PCB construction and testing of a nominal 12 V AC-to-DC power supply." />
+    <meta name="description" content="LTspice simulation, KiCad PCB design and bench testing of a nominal 12 V AC-to-DC power supply." />
     <style>
       .case-hero .case-media-image { aspect-ratio: 4 / 3; }
       .case-media figcaption { line-height: 1.55; color: #adb9c8; font-size: 14px; }
@@ -11,6 +11,27 @@
       .case-two-col p + p { margin-top: 16px; }
       .case-hero h1 span { display: block; }
       .image-lightbox { margin: auto; }
+      .case-section .case-gallery + .case-gallery,
+      .case-section .case-gallery + .case-two-col { margin-top: 36px; }
+      .case-section .case-media a { display: block; }
+      .case-section .case-media-image { aspect-ratio: 16 / 9; }
+      .case-section .wide .case-media-image { aspect-ratio: auto; }
+      .case-section .case-two-col { align-items: center; }
+      .case-section figcaption strong, .sweep summary { color: var(--accent); }
+      .sweep { margin-top: 24px; }
+      .sweep summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+      .sweep summary:focus-visible { outline: 2px solid var(--accent); }
+      .sweep table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+      .sweep th, .sweep td { padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+      .sweep th:first-child { text-align: left; }
+      .sweep tbody th { font-weight: 400; }
+      .sweep .built { background: #152638; color: #93caff; }
+      .sweep caption { text-align: left; color: #adb9c8; padding: 8px 0; }
+      @media (max-width: 630px) {
+        .sweep table { font-size: 13px; }
+        .sweep th, .sweep td { padding: 10px 3px; }
+        .case-section .case-media-image { aspect-ratio: auto; }
+      }
     </style>
     <title>AC-to-DC Power Supply | Adam Benfield</title>
     <link rel="stylesheet" href="../../css/style.css" />
@@ -36,7 +57,7 @@
           <h1 id="case-title">AC-to-DC <span>Power Supply</span></h1>
           <p class="case-lead">I designed and built a single-layer PCB to convert 12 V AC into DC. With a 1 kΩ load, the board delivered 11.51 V DC with 36.6 mV of peak-to-peak ripple.</p>
           <div class="case-chips" aria-label="Project details"><span>2026</span><span>University project</span><span>LTspice + KiCad</span></div>
-          <div class="case-actions"><a class="case-button case-button-primary" href="#overview">Explore the project</a><a class="case-button case-button-outline" href="#testing">Testing &amp; results</a></div>
+          <div class="case-actions"><a class="case-button case-button-primary" href="#overview">Explore the project ↓</a><a class="case-button case-button-outline" href="#testing">Testing &amp; results</a></div>
         </div>
         <figure class="case-media">
           <a href="../../images/projects/ac-dc/board.jpeg" aria-label="Enlarge image of the completed through-hole power supply">
@@ -51,65 +72,175 @@
         <div><span>Measured output</span><strong>11.51 V DC</strong></div>
         <div><span>Test load</span><strong>1 kΩ</strong></div>
       </div>
-      <nav class="case-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#design">Circuit design</a><a href="#build">PCB &amp; build</a><a href="#testing">Testing</a><a href="#reflection">Reflection</a></nav>
+      <nav class="case-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#design">LTspice design</a><a href="#build">PCB &amp; build</a><a href="#testing">Testing</a><a href="#reflection">Reflection</a></nav>
       <section class="case-section" id="overview">
-        <div class="case-section-heading"><p class="case-eyebrow">01 / Overview</p><h2>From AC input to DC output.</h2></div>
-        <div class="case-two-col"><div><h3>The challenge</h3><p>For an EE2300 design task, I developed a power supply to convert a nominal 12 V RMS, 50 Hz transformer output into a nominal 12 V DC output. The design was simulated, laid out as a single-layer PCB, assembled and tested.</p><p>The required board used through-hole components and was constrained to a maximum size of 50 × 25 mm. The filtered stage had a specified maximum ripple of 2 V peak-to-peak.</p></div><div class="case-callout"><span class="case-callout-label">My work</span><p>Circuit analysis, LTspice simulation, KiCad PCB design, through-hole assembly and oscilloscope testing.</p><small>The supply was evaluated with the specified 1 kΩ load; behaviour at other loads was not established.</small></div></div>
-        <div class="case-flow" aria-label="Power supply stages"><div><span>01</span><strong>AC input</strong><small>Transformer secondary</small></div><div><span>02</span><strong>Bridge rectifier</strong><small>Full-wave rectification</small></div><div><span>03</span><strong>Filter capacitor</strong><small>Reduces voltage ripple</small></div><div><span>04</span><strong>Zener regulator</strong><small>Nominal 12 V output</small></div></div>
+        <div class="case-section-heading">
+          <p class="case-eyebrow">01 / Full-wave rectification</p>
+          <h2>Two peaks per AC cycle</h2>
+          <p>I modelled the transformer secondary in LTspice as a 50 Hz sine wave. The source takes peak voltage, so I converted 12 V RMS to 16.97 V peak. Four 1N4007 diodes steer both halves of the cycle through the load in the same direction.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/bridge-model.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/bridge-model.png" alt="LTspice bridge schematic and ten positive peaks over 100 ms" loading="lazy" />
+            </a>
+            <figcaption><strong>LTspice</strong> · With just the bridge and a 1 kΩ load, the output falls to zero between peaks spaced 10 ms apart.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/bridge.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/bridge.png" alt="Oscilloscope showing the full-wave rectified signal at 100.14 Hz" loading="lazy" />
+            </a>
+            <figcaption><strong>Bench</strong> · Before fitting the capacitor, I measured 100.14 Hz at the bridge output, almost exactly twice the input frequency.</figcaption>
+          </figure>
+        </div>
       </section>
+
       <section class="case-section" id="design">
-        <div class="case-section-heading"><p class="case-eyebrow">02 / Circuit design</p><h2>Rectification, filtering and regulation.</h2><p>I used hand calculations and LTspice to assess the circuit before construction.</p></div>
+        <div class="case-section-heading">
+          <p class="case-eyebrow">02 / LTspice design</p>
+          <h2>Keeping the Zener conducting</h2>
+          <p>The filter had to keep ripple below 2 V peak-to-peak. I estimated that 100 µF would give about 1.56 V with a 1 kΩ load. The next question was whether the voltage would stay high enough to keep the Zener conducting between peaks.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/filter.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/filter.png" alt="LTspice filter voltage falling from about 15.6 V to 14.3 V" loading="lazy" />
+            </a>
+            <figcaption><strong>Filter alone</strong> · The 100 µF capacitor discharged through the load between peaks. The simulated drop was about 1.3 V, within the filter limit.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/regulator.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/regulator.png" alt="LTspice schematic with 100 µF capacitor, 180 Ω series resistor and 12 V Zener" loading="lazy" />
+            </a>
+            <figcaption><strong>Complete circuit</strong> · Adding the regulator changed the current drawn from the capacitor. I simulated the whole supply to check the minimum Zener current.</figcaption>
+          </figure>
+        </div>
+        <div class="case-detail-grid">
+          <article class="case-detail">
+            <h3>Why I changed the resistor</h3>
+            <p>With 100 µF and 220 Ω, the simulated Zener current fell almost to zero at the trough.
+              Reducing the resistance to 180 Ω raised the minimum to 0.755 mA and cut output ripple from 136.6 to 16.37 mV peak-to-peak.</p>
+          </article>
+          <article class="case-detail">
+            <h3>Why I kept the smaller capacitor</h3>
+            <p>After submitting the board layout, I found that 470 µF and 180 Ω gave the lowest simulated ripple.
+              The available 470 µF part wouldn’t fit, and the 330 µF alternative had too little voltage margin.
+              I fitted a 100 µF, 50 V capacitor.</p>
+          </article>
+        </div>
+        <details class="sweep">
+          <summary>Compare all six LTspice simulations</summary>
+          <table>
+            <caption>12 V RMS input, 1 kΩ load, measured in simulation from 50 to 100 ms.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capacitor / resistor</th>
+                <th scope="col">Minimum Zener current</th>
+                <th scope="col">Output ripple (peak-to-peak)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">100 µF / 220 Ω</th>
+                <td>≈0 mA</td><td>136.6 mV</td>
+              </tr>
+              <tr class="built">
+                <th scope="row">100 µF / 180 Ω (built)</th>
+                <td>0.755 mA</td><td>16.37 mV</td>
+              </tr>
+              <tr>
+                <th scope="row">300 µF / 220 Ω</th>
+                <td>2.248 mA</td><td>4.36 mV</td>
+              </tr>
+              <tr>
+                <th scope="row">300 µF / 180 Ω</th>
+                <td>4.863 mA</td><td>3.33 mV</td>
+              </tr>
+              <tr>
+                <th scope="row">470 µF / 220 Ω</th>
+                <td>2.806 mA</td><td>2.619 mV</td>
+              </tr>
+              <tr>
+                <th scope="row">470 µF / 180 Ω</th>
+                <td>5.702 mA</td><td>2.056 mV</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="case-section" id="build">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">03 / PCB &amp; build</p>
+          <h2>From schematic to milled board</h2>
+          <p>I drew the schematic in KiCad and routed the board on a single copper layer within a 50 × 25 mm limit. I assembled the through-hole components in stages so I could probe each part of the circuit as I went.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/schematic.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/schematic.png" alt="KiCad schematic with input and output headers" loading="lazy" />
+            </a>
+            <figcaption><strong>KiCad schematic</strong> · I used the negative bridge output as the common return for the filter, regulator and load.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/layout.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/layout.png" alt="Single-layer KiCad routing for the power supply" loading="lazy" />
+            </a>
+            <figcaption><strong>Board layout</strong> · I grouped the bridge diodes together and placed the filter capacitor between the bridge and regulator.</figcaption>
+          </figure>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/copper.jpeg">
+              <img class="case-media-image" src="../../images/projects/ac-dc/copper.jpeg" alt="Solder side of the milled power supply PCB" loading="lazy" />
+            </a>
+            <figcaption><strong>Assembly</strong> · The board was milled at JCU. I checked continuity and looked for solder bridges before powering each stage.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/bench.jpeg">
+              <img class="case-media-image" src="../../images/projects/ac-dc/bench.jpeg" alt="Transformer supply, assembled board and oscilloscope during the ripple test" loading="lazy" />
+            </a>
+            <figcaption><strong>Test setup</strong> · I connected the scope across the fitted 1 kΩ load to measure the DC output and the ripple.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="testing">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">04 / Testing &amp; results</p>
+          <h2>How much ripple remained at the output?</h2>
+          <p>The scope trace looked flat at 5 V per division. I switched to AC coupling, enabled the bandwidth limit and reduced the scale to 10 mV per division to see the small variation on top of the DC voltage.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/output.png">
+              <img class="case-media-image" src="../../images/projects/ac-dc/output.png" alt="LTspice output waveform between approximately 11.927 and 11.944 V" loading="lazy" />
+            </a>
+            <figcaption><strong>LTspice</strong> · The output ranged from 11.927 to 11.944 V. Using the unrounded values, LTspice gave 16.37 mV peak-to-peak ripple.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/ripple.jpeg">
+              <img class="case-media-image" src="../../images/projects/ac-dc/ripple.jpeg" alt="AC-coupled oscilloscope trace with 36.6 mV peak-to-peak ripple" loading="lazy" />
+            </a>
+            <figcaption><strong>Bench</strong> · I measured 36.6 mV peak-to-peak at 100.82 Hz, about 2.2 times the simulated ripple. The two plots use different scales.</figcaption>
+          </figure>
+        </div>
         <div class="case-two-col">
-        <figure class="case-media">
-          <a href="../../images/projects/ac-dc/schematic.png" aria-label="Enlarge image of the KiCad supply schematic">
-            <img class="case-media-image" src="../../images/projects/ac-dc/schematic.png" alt="the KiCad supply schematic" loading="lazy" />
-          </a>
-          <figcaption>Four 1N4007 diodes form the bridge. The capacitor sits across its output, ahead of the 180 Ω resistor.</figcaption>
-        </figure>
+          <figure class="case-media">
+            <a href="../../images/projects/ac-dc/dc.jpeg">
+              <img class="case-media-image" src="../../images/projects/ac-dc/dc.jpeg" alt="DC-coupled oscilloscope display reading 11.51 V average" loading="lazy" />
+            </a>
+            <figcaption><strong>DC coupling</strong> · The average output was 11.51 V across 1 kΩ, about 4.1% below the nominal 12 V target.</figcaption>
+          </figure>
           <div>
-            <h3>Keeping the Zener conducting</h3>
-            <p>Between rectified peaks, the capacitor supplies the load and its voltage falls. With 100 µF and a 220 Ω series resistor, the simulated Zener current fell almost to zero at the trough.</p>
-            <p>Reducing the resistor to 180 Ω kept at least 0.755 mA flowing through the simulated Zener. Output ripple dropped from 136.6 to 16.37 mV peak-to-peak.</p>
+            <h3>What could explain the difference?</h3>
+            <p>I measured the transformer secondary at 13.039 V RMS before connecting the board. The simulation used 12 V RMS. I also fitted a 1N4742A Zener, while the model used a BZX84C12VLY.</p>
+            <p>To isolate their effects, I’d first measure the transformer voltage under load, then update the input and diode model one at a time in LTspice.</p>
           </div>
         </div>
-        <div class="case-note"><strong>Why 100 µF?</strong> Of the six combinations I tested in LTspice, 470 µF and 180 Ω gave the lowest ripple at 2.06 mV peak-to-peak. The available capacitor was too large for the board, so I fitted a 100 µF, 50 V part.</div>
+        <div class="case-note">The 2 V limit applied at the filter capacitor, before regulation. My saved scope captures didn’t show a complete cycle at that point, so I could only check that limit in simulation.</div>
       </section>
-      <section class="case-section" id="build">
-        <div class="case-section-heading"><p class="case-eyebrow">03 / PCB &amp; build</p><h2>From schematic to assembled board.</h2></div>
-        <div class="case-gallery">
-        <figure class="case-media">
-          <a href="../../images/projects/ac-dc/layout.png" aria-label="Enlarge image of the KiCad board layout">
-            <img class="case-media-image" src="../../images/projects/ac-dc/layout.png" alt="the KiCad board layout" loading="lazy" />
-          </a>
-          <figcaption>I routed the tracks on the underside of the board, within a 50 × 25 mm limit.</figcaption>
-        </figure>
-        <figure class="case-media">
-          <a href="../../images/projects/ac-dc/copper.jpeg" aria-label="Enlarge image of the underside of the milled board">
-            <img class="case-media-image" src="../../images/projects/ac-dc/copper.jpeg" alt="the underside of the milled board" loading="lazy" />
-          </a>
-          <figcaption>The board was milled at JCU. I checked continuity and looked for solder bridges after adding each stage.</figcaption>
-        </figure>
-        </div>
-      </section>
-      <section class="case-section" id="testing">
-        <div class="case-section-heading"><p class="case-eyebrow">04 / Testing &amp; results</p><h2>Comparing simulation with the build.</h2><p>I measured the completed supply across its 1 kΩ load, using DC coupling for the output level and AC coupling to examine the ripple.</p></div>
-        <div class="case-gallery">
-        <figure class="case-media">
-          <a href="../../images/projects/ac-dc/bridge.png" aria-label="Enlarge image of the rectified waveform">
-            <img class="case-media-image" src="../../images/projects/ac-dc/bridge.png" alt="the rectified waveform" loading="lazy" />
-          </a>
-          <figcaption>The bridge produced two peaks per AC cycle, doubling the frequency from 50 Hz to about 100 Hz.</figcaption>
-        </figure>
-        <figure class="case-media">
-          <a href="../../images/projects/ac-dc/ripple.jpeg" aria-label="Enlarge image of output ripple on the oscilloscope">
-            <img class="case-media-image" src="../../images/projects/ac-dc/ripple.jpeg" alt="output ripple on the oscilloscope" loading="lazy" />
-          </a>
-          <figcaption>AC coupling at 10 mV/div revealed 36.6 mV of ripple at 100.82 Hz.</figcaption>
-        </figure>
-        </div>
-        <div class="case-detail-grid"><article class="case-detail"><h3>Physical measurement</h3><p>Approximately 11.51 V DC and 36.6 mV peak-to-peak output ripple at approximately 100.82 Hz. The measured transformer secondary was 13.039 V RMS at 49.995 Hz.</p></article><article class="case-detail"><h3>LTspice simulation</h3><p>With a nominal 12 V RMS input, the simulated output ranged from 11.927 V to 11.944 V, with 16.37 mV peak-to-peak ripple.</p></article></div>
-        <div class="case-note"><strong>Comparison:</strong> The measured output was lower and its ripple greater than simulated. I fitted a 1N4742A Zener, while LTspice used a BZX84C12VLY. To investigate the difference, I’d repeat the simulation with the fitted diode model and the measured transformer voltage, changing one at a time.</div>
-      </section>
+
       <section class="case-section" id="reflection">
         <div class="case-section-heading"><p class="case-eyebrow">05 / Reflection</p><h2>Designing for the components and the test bench.</h2></div>
         <div class="case-detail-grid"><article class="case-detail"><h3>Allow for component dimensions</h3><p>The available 470 µF capacitor did not fit the board. A future layout could accommodate alternative lead spacings and larger, suitably rated parts.</p></article><article class="case-detail"><h3>Make measurements easier</h3><p>Clearly labelled test points would make the rectifier, regulated output and return easier to probe. Oscilloscope coupling and vertical scale also proved important when examining small ripple on a DC output.</p></article></div>
