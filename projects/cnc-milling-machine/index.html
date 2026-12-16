@@ -7,8 +7,6 @@
   ../../css/style.css   : Shared design system and navigation
   ../../css/project.css : Layout and components for project pages
 
-  Image panels are deliberately placeholders. Replace these with
-  genuine project photographs/screenshots when they are available.
 -->
 <html lang="en">
   <head>
@@ -21,6 +19,91 @@
     <title>CNC Milling Machine Controller | Adam Benfield</title>
     <link rel="stylesheet" href="../../css/style.css" />
     <link rel="stylesheet" href="../../css/project.css" />
+    <style>
+      .case-gallery.hardware-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .hardware-gallery .case-media-image {
+        aspect-ratio: 6 / 5;
+      }
+      .hardware-gallery figcaption {
+        color: #adb9c8;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .hardware-gallery strong {
+        display: block;
+        color: var(--text-primary);
+      }
+      .parser-example {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 28px;
+        align-items: center;
+      }
+      .parser-example figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .parser-example figcaption {
+        color: var(--accent);
+        font: 14px monospace;
+      }
+      .parser-example pre {
+        margin: 12px 0 0;
+        font: 14px/1.55 monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #e0e9f2;
+      }
+      .parser-example .comment {
+        color: #93ac9f;
+      }
+      .parser-example .keyword {
+        color: #87c6ff;
+      }
+      .parser-example p {
+        color: var(--text-secondary);
+      }
+      .parser-example p code {
+        color: #b4d9ff;
+      }
+      .parser-example h3 {
+        margin: 10px 0 12px;
+      }
+      @media (max-width: 970px) {
+        .parser-example {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 849px) {
+        .case-gallery.hardware-gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hardware-gallery figure:first-child {
+          grid-column: 1 / -1;
+        }
+        .hardware-gallery figure:first-child img {
+          aspect-ratio: 16 / 9;
+        }
+      }
+      @media (max-width: 630px) {
+        .case-gallery.hardware-gallery {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hardware-gallery figure:first-child img {
+          aspect-ratio: 6 / 5;
+        }
+        .parser-example figure {
+          padding: 16px;
+        }
+        .parser-example pre {
+          font-size: 13px;
+        }
+      }
+    </style>
   </head>
 
   <body class="case-page">
@@ -72,18 +155,17 @@
           </div>
         </div>
         <figure class="case-media case-hero-media">
-          <div
-            class="case-media-blank"
-            role="img"
-            aria-label="Placeholder for an actual photograph of the CNC milling machine"
-          >
-            <span class="case-media-kicker">PROJECT IMAGE / 01</span>
-            <span class="case-media-symbol" aria-hidden="true">⌗</span>
-            <strong>CNC machine photograph</strong>
-            <small>Actual build or demonstration photo to be added</small>
-          </div>
+          <a href="../../images/projects/CNC_PCB_BUILD.jpg">
+            <img
+              class="case-media-image"
+              style="aspect-ratio: auto"
+              src="../../images/projects/CNC_PCB_BUILD.jpg"
+              alt="Assembled controller with a Raspberry Pi Pico above three DRV8825 stepper drivers"
+            />
+          </a>
           <figcaption>
-            Replace this panel with your own photograph of the CNC machine.
+            I routed and assembled this controller board for the three-axis
+            milling machine supplied by James Cook University.
           </figcaption>
         </figure>
       </section>
@@ -141,10 +223,6 @@
               functionality, the serial terminal interface, debugging and
               integration of the software modules.
             </p>
-            <small
-              >Team project; individual contributions are identified rather than
-              claiming the complete build as solo work.</small
-            >
           </div>
         </div>
 
@@ -172,12 +250,12 @@
       </section>
 
       <!-- ====================================================
-           HARDWARE: Real photographs and PCB views go here.
+           HARDWARE: PCB routing and assembly.
            ==================================================== -->
       <section class="case-section" id="hardware">
         <div class="case-section-heading">
           <p class="case-eyebrow">02 / HARDWARE</p>
-          <h2>PCB layout, assembly and testing.</h2>
+          <h2>From KiCad to the assembled board</h2>
           <p>
             A Raspberry Pi Pico generates control signals for three DRV8825
             stepper-driver stages and a separate spindle switching stage. The
@@ -194,35 +272,7 @@
      Clicking an image opens the lightbox.
      ========================= -->
 
-        <div class="case-gallery">
-          <!-- =========================
-       IMAGE 1: FULLY ASSEMBLED PCB
-       ========================= -->
-
-          <figure class="case-media">
-            <a
-              href="../../images/projects/CNC_PCB_BUILD.jpg"
-              aria-label="Enlarge fully assembled CNC controller PCB"
-            >
-              <img
-                class="case-media-image"
-                src="../../images/projects/CNC_PCB_BUILD.jpg"
-                alt="Fully assembled CNC controller PCB with Raspberry Pi Pico, three DRV8825 motor drivers and supporting circuitry."
-                loading="lazy"
-              />
-            </a>
-
-            <figcaption>
-              Fully assembled CNC controller PCB, featuring the Raspberry Pi
-              Pico, three DRV8825 stepper motor drivers and supporting
-              electronics.
-            </figcaption>
-          </figure>
-
-          <!-- =========================
-       IMAGE 2: KICAD PCB DESIGN
-       ========================= -->
-
+        <div class="case-gallery hardware-gallery">
           <figure class="case-media">
             <a
               href="../../images/projects/CNC_PCB_Design.png"
@@ -237,39 +287,10 @@
             </a>
 
             <figcaption>
-              My completed PCB routing in KiCad. The original circuit design was
-              supplied, but I personally routed the entire board, including
-              power distribution, motor connections and signal tracks.
+              <strong>01 · KiCad layout</strong> I routed the power, motor and
+              logic connections on the supplied circuit design.
             </figcaption>
           </figure>
-
-          <!-- =========================
-       IMAGE 3: PCB UNDERSIDE
-       ========================= -->
-
-          <figure class="case-media">
-            <a
-              href="../../images/projects/CNC_PCB_Soldering.jpg"
-              aria-label="Enlarge PCB underside photograph"
-            >
-              <img
-                class="case-media-image"
-                src="../../images/projects/CNC_PCB_Soldering.jpg"
-                alt="Underside of the assembled CNC controller PCB showing solder joints, copper routing and board identification."
-                loading="lazy"
-              />
-            </a>
-
-            <figcaption>
-              Underside of the assembled controller PCB, showing solder joints,
-              physical copper routing and the routing identification.
-            </figcaption>
-          </figure>
-
-          <!-- =========================
-       IMAGE 4: PCB WITHOUT MODULES
-       ========================= -->
-
           <figure class="case-media">
             <a
               href="../../images/projects/CNC_PCB_BUILD_no_pico.jpg"
@@ -284,8 +305,26 @@
             </a>
 
             <figcaption>
-              Controller PCB with the removable modules detached, revealing the
-              underlying component arrangement, connectors and sockets.
+              <strong>02 · Component side</strong> Removing the Pico and driver
+              modules reveals the sockets and motor connectors.
+            </figcaption>
+          </figure>
+          <figure class="case-media">
+            <a
+              href="../../images/projects/CNC_PCB_Soldering.jpg"
+              aria-label="Enlarge PCB underside photograph"
+            >
+              <img
+                class="case-media-image"
+                src="../../images/projects/CNC_PCB_Soldering.jpg"
+                alt="Underside of the assembled CNC controller PCB showing solder joints, copper routing and board identification."
+                loading="lazy"
+              />
+            </a>
+
+            <figcaption>
+              <strong>03 · Solder side</strong> The underside shows the
+              through-hole solder joints and copper tracks.
             </figcaption>
           </figure>
         </div>
@@ -315,7 +354,7 @@
       <section class="case-section" id="firmware">
         <div class="case-section-heading">
           <p class="case-eyebrow">03 / FIRMWARE</p>
-          <h2>Modular embedded C architecture.</h2>
+          <h2>Manual control and G-code in embedded C</h2>
           <p>
             The implementation separates operator input, command parsing,
             machine state and hardware-level control rather than putting all
@@ -359,22 +398,53 @@
             </p>
           </article>
         </div>
-        <figure class="case-media case-terminal-media">
-          <div
-            class="case-media-blank"
-            role="img"
-            aria-label="Placeholder for serial terminal screenshot showing the CNC user interface"
-          >
-            <span class="case-media-kicker">PROJECT IMAGE / 04</span>
-            <span class="case-media-symbol" aria-hidden="true">&gt;_</span>
-            <strong>Serial terminal interface</strong>
-            <small>Screenshot of manual or G-code mode to be added</small>
+        <!-- Excerpt from the follow-up firmware revision 88a6e61. -->
+        <article class="parser-example">
+          <figure class="case-detail">
+            <figcaption>parser.c · parse_parameters()</figcaption>
+            <pre><code><span class="comment">/* Reject a parameter that has already appeared. */</span>
+<span class="keyword">if</span> (*has_value)
+{
+    <span class="keyword">return</span> <span class="keyword">false</span>;
+}
+
+errno = 0;
+value = strtof(ptr, &amp;end);
+
+<span class="comment">/* Reject missing, out-of-range or non-finite values. */</span>
+<span class="keyword">if</span> (end == ptr || errno == ERANGE || !isfinite(value))
+{
+    <span class="keyword">return</span> <span class="keyword">false</span>;
+}
+
+*destination = value;
+*has_value = <span class="keyword">true</span>;
+ptr = end;</code></pre>
+          </figure>
+          <div>
+            <span class="case-mini-label">Follow-up firmware work</span>
+            <h3>What if a command gives two X values?</h3>
+            <p>
+              In <code>G1 X10 X20</code>, which position should the controller
+              use? I chose to reject the command so the second value can’t
+              silently overwrite the first.
+            </p>
+            <p>
+              For an X parameter, <code>has_value</code> points to the X flag.
+              Reading <code>X10</code> sets that flag. The next X triggers the
+              first check before the parser can store 20.
+            </p>
+            <p>
+              The second check catches missing or invalid numbers. For example,
+              <code>G1 X</code> fails because <code>strtof</code> reads no
+              digits and leaves <code>end</code> at the starting position.
+            </p>
+            <p class="case-note">
+              <strong>9 of 9 parser tests passed on PC.</strong> These tests
+              cover command parsing only. They run without a Pico or motors.
+            </p>
           </div>
-          <figcaption>
-            Operator interface and command feedback, once a genuine screenshot
-            is available.
-          </figcaption>
-        </figure>
+        </article>
       </section>
 
       <!-- ====================================================
@@ -385,8 +455,8 @@
           <p class="case-eyebrow">04 / TESTING &amp; RESULTS</p>
           <h2>Testing the controller as a system.</h2>
           <p>
-            Testing progressed from board and connection checks to firmware
-            behaviour on the physical machine.
+            During the university project, we checked the board before testing
+            manual control and G-code commands on the machine.
           </p>
         </div>
         <div class="case-timeline">
@@ -421,11 +491,6 @@
               </p>
             </div>
           </div>
-        </div>
-        <div class="case-note">
-          <strong>Demonstration media:</strong> add a genuine clip of the
-          machine moving or executing commands here when available. No video or
-          performance figures are claimed until documented.
         </div>
       </section>
 
