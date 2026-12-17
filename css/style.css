@@ -446,6 +446,10 @@ a {
   .about-copy p, .contact-copy { font-size: 17px; }
   .navbar { flex-wrap: wrap; gap: 10px; }
   .nav-links { gap: 14px; font-size: 14px; }
+  .home-page .logo { display: none; }
+  .home-page .navbar { padding-block: 8px; }
+  .home-page .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .home-page .nav-links a { display: grid; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 455px) {
@@ -466,7 +470,7 @@ a {
 
   .hero-signal {
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     top: min(50px + 21vw, 166px);
     left: 50%;
     transform: translate(-50%, -50%);
@@ -474,6 +478,8 @@ a {
     opacity: 0.16;
     pointer-events: none;
   }
+
+  .hero-copy { z-index: 1; }
 
   .hero-copy :is(h1, p) {
     text-shadow: 0 1px 4px var(--background);
