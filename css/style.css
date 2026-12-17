@@ -280,6 +280,7 @@ a {
 }
 
 .project-image {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -562,3 +563,28 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.project-status {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgb(10 15 22 / 94%);
+  border: 1px solid #ffffff38;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef3fa;
+}
+.project-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.project-status.tested::before { background: #55dfa7; }
+.project-status.testing::before { background: #ffc46b; }
