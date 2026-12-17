@@ -27,6 +27,7 @@
    ========================= */
 
 :root {
+  color-scheme: dark;
   --background: #0d0f12;
   --surface: #14181d;
   --surface-light: #1b2027;
