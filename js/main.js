@@ -94,3 +94,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Escape key closing is handled automatically by <dialog>.
 });
+
+
+// Keep anchor targets clear of the navigation, including when text is enlarged.
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
+  const toc = document.querySelector(".case-toc");
+  const menu = toc || document.querySelector(".nav-links");
+  if (!header || !menu) return;
+  const items = [...menu.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.section);
+  const root = document.documentElement;
+  let inset = 0;
+  let active;
+  function highlight() {
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const line = inset + Math.min(160, window.innerHeight * 0.25);
+    let current;
+    for (const item of items) {
+      if (atEnd || item.section.getBoundingClientRect().top <= line) current = item.link;
+    }
+    if (current === active) return;
+    active?.removeAttribute("aria-current");
+    active = current;
+    if (!active) return;
+    active.setAttribute("aria-current", "location");
+    if (toc && !toc.querySelector("a:focus-visible")) {
+      const left = active.offsetLeft;
+      if (left < toc.scrollLeft || left + active.offsetWidth > toc.scrollLeft + toc.clientWidth) {
+        toc.scrollLeft = left - (toc.clientWidth - active.offsetWidth) / 2;
+      }
+    }
+  }
+  function measure() {
+    const top = getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+    const bar = toc?.offsetHeight || 0;
+    root.style.setProperty("--header-height", top + "px");
+    root.style.setProperty("--section-bar", bar + "px");
+    inset = top + bar;
+    highlight();
+  }
+  const observer = new ResizeObserver(measure);
+  observer.observe(header);
+  if (toc) observer.observe(toc);
+  window.addEventListener("resize", measure);
+  window.addEventListener("scroll", highlight, { passive: true });
+  measure();
+});

@@ -261,12 +261,21 @@
 }
 .case-toc {
   display: flex;
-  flex-wrap: wrap;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 10;
+  background: var(--background);
   gap: 30px;
-  padding: 30px 0 22px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
   border-bottom: 1px solid var(--border, #262c34);
 }
 .case-toc a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--text-secondary, #a9b2bf);
 }
@@ -275,7 +284,7 @@
 }
 .case-section {
   padding: 100px 0 80px;
-  scroll-margin-top: 24px;
+  scroll-margin-top: -32px;
   border-bottom: 1px solid var(--border, #262c34);
 }
 .case-section-heading {
@@ -546,9 +555,6 @@
   .case-hero-media .case-media-blank {
     min-height: 260px;
   }
-  .case-toc {
-    gap: 18px;
-  }
   .case-section {
     padding: 75px 0 60px;
   }
@@ -689,4 +695,21 @@
 
 .case-media a {
   cursor: zoom-in;
+}
+
+@media (max-width: 700px) {
+  .case-toc a { min-height: 36px; }
+}
+.case-toc a:focus-visible { outline-offset: -3px; }
+@media (max-width: 630px) {
+  .case-toc {
+    margin-inline: -20px;
+    padding-inline: 12px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .case-toc a { font-size: 13px; }
+}
+@media (max-height: 480px) {
+  .case-toc { top: 0; }
 }
