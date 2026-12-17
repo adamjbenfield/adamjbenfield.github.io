@@ -85,6 +85,9 @@ a {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 20px;
   font-weight: bold;
 }
@@ -447,7 +450,7 @@ a {
   .about-copy p, .contact-copy { font-size: 17px; }
   .navbar { flex-wrap: wrap; gap: 10px; }
   .nav-links { gap: 14px; font-size: 14px; }
-  .home-page .logo { display: none; }
+  .logo img, .home-page .logo { display: none; }
   .home-page .navbar { padding-block: 8px; }
   .home-page .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   .home-page .nav-links a { display: grid; align-items: center; min-height: 44px; }
