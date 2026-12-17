@@ -247,6 +247,7 @@ a {
 }
 
 .project-card {
+  container-type: inline-size;
   overflow: hidden;
 
   border: 1px solid var(--border);
@@ -303,6 +304,24 @@ a {
 
 .project-content p {
   color: #aeb5c0;
+}
+
+/* A tablet card can be narrower than a phone card. */
+@container (max-width: 430px) {
+  .project-content { padding: clamp(16px, 6cqi, 24px); }
+  .project-content h3 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
+  .project-category {
+    margin: 0 0 12px;
+    font-size: clamp(12px, 3.8cqi, 13px);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 850px) {
+  .home-page :is(h2, h3, .hero-label) { text-wrap: balance; }
+  .home-page p:where(:not(.project-category, .hero-label)) { text-wrap: pretty; }
 }
 
 /* Homepage biography, project-linked skills and contact */
@@ -425,12 +444,12 @@ a {
   .skill-grid { grid-template-columns: 1fr; gap: 16px; }
   .skill { padding: 22px; }
   .about-copy p, .contact-copy { font-size: 17px; }
-  .home-page .navbar { flex-wrap: wrap; gap: 10px; }
-  .home-page .nav-links { gap: 14px; font-size: 14px; }
+  .navbar { flex-wrap: wrap; gap: 10px; }
+  .nav-links { gap: 14px; font-size: 14px; }
 }
 
 @media (max-width: 455px) {
-  .home-page .nav-links { width: 100%; justify-content: space-between; }
+  .nav-links { width: 100%; justify-content: space-between; }
 }
 
 /* =========================
@@ -440,10 +459,24 @@ a {
 @media (max-width: 850px) {
   .hero {
     grid-template-columns: 1fr;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
   }
 
   .hero-signal {
-    display: none;
+    position: absolute;
+    z-index: -1;
+    top: min(50px + 21vw, 166px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(155%, 800px);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .hero-copy :is(h1, p) {
+    text-shadow: 0 1px 4px var(--background);
   }
 
   .hero h1 {
@@ -461,7 +494,7 @@ a {
   }
 
   .hero {
-    padding: 44px 20px;
+    padding: 40px 20px;
   }
 
   .hero-label {
