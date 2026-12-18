@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="LTspice simulation, KiCad PCB design and bench testing of a nominal 12 V AC-to-DC power supply." />
+    <link rel="stylesheet" href="../../css/supply-stages.css" />
     <style>
       .case-hero .case-media-image { aspect-ratio: 4 / 3; }
       .case-media figcaption { line-height: 1.55; color: #adb9c8; font-size: 14px; }
@@ -78,11 +79,13 @@
       </div>
       <nav class="case-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#design">LTspice design</a><a href="#build">PCB &amp; build</a><a href="#testing">Testing</a><a href="#reflection">Reflection</a></nav>
       <section class="case-section" id="overview">
+        <script defer src="../../js/supply-stages.js"></script>
         <div class="case-section-heading">
           <p class="case-eyebrow">01 / Full-wave rectification</p>
           <h2>Two peaks per AC cycle</h2>
           <p>I modelled the transformer secondary in LTspice as a 50 Hz sine wave. The source takes peak voltage, so I converted 12 V RMS to 16.97 V peak. Four 1N4007 diodes steer both halves of the cycle through the load in the same direction.</p>
         </div>
+        <div class="supply-walkthrough" hidden></div>
         <div class="case-gallery">
           <figure class="case-media">
             <a href="../../images/projects/ac-dc/bridge-model.png">
