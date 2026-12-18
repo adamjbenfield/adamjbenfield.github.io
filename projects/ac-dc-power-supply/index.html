@@ -39,7 +39,7 @@
     <link rel="icon" href="../../images/ab.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
     <link rel="stylesheet" href="../../css/style.css?v=cards-1" />
-    <link rel="stylesheet" href="../../css/project.css?v=cards-1" />
+    <link rel="stylesheet" href="../../css/project.css?v=viewer-1" />
   </head>
   <body class="case-page">
     <a class="case-skip" href="#main-content">Skip to content</a>
@@ -271,12 +271,21 @@
       </nav>
     </main>
     <footer class="case-footer"><span>Adam Benfield · Engineering Portfolio</span><a href="../../index.html#contact">Contact</a></footer>
-    <dialog class="image-lightbox" id="image-lightbox" aria-label="Expanded project image">
-      <div class="lightbox-content">
-        <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
-        <img class="lightbox-image" id="lightbox-image" alt="" />
+    <dialog class="image-lightbox" id="image-lightbox" aria-label="Project images">
+      <div class="viewer-tools">
+        <span class="viewer-count"></span>
+        <button class="viewer-out" aria-label="Zoom out">−</button>
+        <button class="viewer-reset" aria-label="Reset zoom"></button>
+        <button class="viewer-in" aria-label="Zoom in">+</button>
+        <button class="viewer-close" aria-label="Close viewer" autofocus>×</button>
+      </div>
+      <div class="viewer-frame"><img draggable="false" alt="" /></div>
+      <div class="viewer-footer">
+        <button class="viewer-prev" aria-label="Previous image">←</button>
+        <p class="viewer-caption" aria-live="polite"></p>
+        <button class="viewer-next" aria-label="Next image">→</button>
       </div>
     </dialog>
-    <script src="../../js/main.js?v=nav-1"></script>
+    <script src="../../js/main.js?v=viewer-1"></script>
   </body>
 </html>

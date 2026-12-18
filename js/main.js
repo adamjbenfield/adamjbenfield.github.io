@@ -44,57 +44,123 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Find the lightbox elements in the HTML.
-  const lightbox = document.getElementById("image-lightbox");
+  const modal = document.getElementById("image-lightbox");
+  if (!modal || !modal.showModal) return;
 
-  // Stop if this page does not contain a lightbox.
-  if (!lightbox) {
-    return;
+  const links = [...document.querySelectorAll(".case-media a")].filter(a => a.querySelector("img"));
+  const frame = modal.querySelector(".viewer-frame");
+  const photo = frame.querySelector("img");
+  const count = modal.querySelector(".viewer-count");
+  const caption = modal.querySelector(".viewer-caption");
+  const reset = modal.querySelector(".viewer-reset");
+  const pointers = new Map();
+  let current = 0, scale = 1, x = 0, y = 0, gesture;
+
+  // Keep the edges of a magnified image within reach.
+  function paint() {
+    const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
+    x = clamp(x, Math.max(0, (photo.offsetWidth * scale - frame.clientWidth) / 2));
+    y = clamp(y, Math.max(0, (photo.offsetHeight * scale - frame.clientHeight) / 2));
+    photo.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+    reset.textContent = Math.round(scale * 100) + "%";
+    frame.classList.toggle("zoomed", scale > 1);
   }
 
-  const lightboxImage = document.getElementById("lightbox-image");
-  const closeButton = lightbox.querySelector(".lightbox-close");
+  function zoom(value) {
+    const next = Math.max(1, Math.min(6, value));
+    x *= next / scale;
+    y *= next / scale;
+    scale = next;
+    paint();
+  }
 
-  // Find all linked images inside project media figures.
-  const projectImages = document.querySelectorAll(".case-media a");
+  function show(index) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    photo.src = link.href;
+    photo.alt = link.querySelector("img").alt;
+    const text = link.closest("figure")?.querySelector("figcaption")?.innerText;
+    caption.textContent = text?.replace(/\s+/g, " ").trim() || photo.alt;
+    count.textContent = (current + 1) + " / " + links.length;
+    pointers.clear();
+    x = y = 0;
+    zoom(1);
+  }
 
-  // Add a click listener to each project image.
-  projectImages.forEach((link) => {
-    const image = link.querySelector("img");
+  links.forEach((link, i) => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(i);
+    modal.showModal();
+  }));
 
-    // Ignore links that do not contain an image.
-    if (!image) {
-      return;
+  modal.querySelector(".viewer-prev").onclick = () => show(current - 1);
+  modal.querySelector(".viewer-next").onclick = () => show(current + 1);
+  modal.querySelector(".viewer-close").onclick = () => modal.close();
+  modal.querySelector(".viewer-in").onclick = () => zoom(scale * 1.5);
+  modal.querySelector(".viewer-out").onclick = () => zoom(scale / 1.5);
+  reset.onclick = () => zoom(1);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.close();
+  });
+  modal.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case "ArrowLeft": show(current - 1); break;
+      case "ArrowRight": show(current + 1); break;
+      case "+": case "=": zoom(scale * 1.5); break;
+      case "-": zoom(scale / 1.5); break;
+      case "0": zoom(1); break;
+      default: return;
     }
-
-    link.addEventListener("click", (event) => {
-      // Stop the browser opening the image in a new tab.
-      event.preventDefault();
-
-      // Load the selected image into the lightbox.
-      lightboxImage.src = link.href;
-      lightboxImage.alt = image.alt;
-
-      // Open the modal overlay.
-      lightbox.showModal();
-    });
+    e.preventDefault();
   });
+  window.addEventListener("resize", () => { if (modal.open) paint(); });
+  frame.ondblclick = () => zoom(scale > 1 ? 1 : 2);
 
-  // Close the lightbox when the X button is clicked.
-  closeButton.addEventListener("click", () => {
-    lightbox.close();
-  });
-
-  // Close the lightbox when clicking outside the image.
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      lightbox.close();
+  // Measure the pinch centre relative to the centre of the image frame.
+  function position() {
+    const [a, b = a] = pointers.values();
+    const rect = frame.getBoundingClientRect();
+    return {
+      cx: (a.clientX + b.clientX - rect.left - rect.right) / 2,
+      cy: (a.clientY + b.clientY - rect.top - rect.bottom) / 2,
+      distance: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY))
+    };
+  }
+  frame.onpointerdown = e => {
+    if (e.button !== 0 || pointers.size >= 2) return;
+    frame.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, e);
+    gesture = { ...position(), x, y, scale, swipe: pointers.size === 1 && scale === 1 };
+  };
+  frame.onpointermove = e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, e);
+    const point = position();
+    const g = gesture;
+    if (pointers.size === 2) {
+      scale = Math.max(1, Math.min(6, g.scale * point.distance / g.distance));
     }
-  });
-
-  // Escape key closing is handled automatically by <dialog>.
+    x = point.cx + (g.x - g.cx) * scale / g.scale;
+    y = point.cy + (g.y - g.cy) * scale / g.scale;
+    paint();
+  };
+  frame.onpointerup = frame.onpointercancel = frame.onlostpointercapture = e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, e);
+    const point = position();
+    pointers.delete(e.pointerId);
+    if (pointers.size) {
+      gesture = { ...position(), x, y, scale, swipe: false };
+    } else if (gesture.swipe && e.type === "pointerup") {
+      const dx = point.cx - gesture.cx;
+      if (Math.abs(dx) > Math.max(45, Math.abs(point.cy - gesture.cy) * 1.5)) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    }
+  };
 });
-
 
 // Keep anchor targets clear of the navigation, including when text is enlarged.
 document.addEventListener("DOMContentLoaded", () => {

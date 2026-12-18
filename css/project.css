@@ -599,96 +599,86 @@
  * The browser manages the modal behaviour.
  */
 
-/* Main lightbox container */
-
+html:has(.image-lightbox[open]) { overflow: hidden; }
 .image-lightbox {
+  margin: auto;
   padding: 0;
-  border: none;
-
-  background: transparent;
-  color: var(--text-primary);
-
+  width: min(1120px, 95vw);
   max-width: 95vw;
   max-height: 95vh;
-
-  overflow: visible;
-}
-
-/* Darkened background behind the enlarged image */
-
-.image-lightbox::backdrop {
-  background-color: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(5px);
-}
-
-/* Container holding the image and close button */
-
-.lightbox-content {
-  position: relative;
-
-  width: fit-content;
-  max-width: 90vw;
-
-  margin: auto;
-}
-
-/* Enlarged image */
-
-.lightbox-image {
-  display: block;
-
-  max-width: 90vw;
-  max-height: 85vh;
-
-  width: auto;
-  height: auto;
-
-  object-fit: contain;
-
+  max-height: 95dvh;
   border: 1px solid var(--border);
-  border-radius: 10px;
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
+  background: #14171c;
+  color: #eef3fa;
+  overscroll-behavior: contain;
 }
-
-/* Circular close button */
-
-.lightbox-close {
-  position: absolute;
-
-  top: 12px;
-  right: 12px;
-
-  width: 42px;
-  height: 42px;
-
+.image-lightbox::backdrop { background: rgb(3 6 11 / 90%); }
+.viewer-tools, .viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+}
+.image-lightbox button {
+  background: transparent;
+  border: 1px solid #37414e;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: 22px/1 Arial, sans-serif;
+  min-width: 44px;
+  height: 44px;
+  touch-action: manipulation;
+}
+.image-lightbox button:is(:hover,:focus-visible) { border-color: var(--accent); color: var(--accent); }
+.image-lightbox .viewer-reset { min-width: 58px; font-size: 14px; }
+.viewer-count { flex: 1; font: 14px monospace; color: var(--accent); }
+.viewer-tools {
+  padding: 0 6px 0 12px;
+  gap: 5px;
+  border-bottom: 1px solid var(--border);
+  min-height: 28px;
+}
+.viewer-tools button {
+  min-width: 42px;
+  height: 24px;
+  font-size: 18px;
+  border: 1px solid #455061;
+  border-radius: 7px;
+  padding: 0;
+}
+.viewer-tools button:hover { background: #233044; }
+.viewer-tools button:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+.viewer-tools .viewer-reset { font-size: 13px; min-width: 48px; }
+@media (forced-colors: active) { .viewer-tools button:focus-visible { outline: 2px solid Highlight; } }
+.viewer-count { font-size: 13px; }
+.viewer-frame {
+  background: #080b10;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-
-  background-color: rgba(13, 15, 18, 0.9);
-  color: white;
-
-  font-size: 28px;
-  line-height: 1;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: zoom-in;
 }
-
-/* Close button hover effect */
-
-.lightbox-close:hover {
-  background-color: var(--accent);
-  color: var(--background);
-
-  transform: scale(1.08);
+.viewer-frame.zoomed { cursor: grab; }
+.viewer-frame img {
+  max-width: 100%;
+  max-height: 70vh;
+  max-height: min(70dvh, max(135px, 95dvh - 170px));
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+.viewer-caption { margin: 0; color: #ccd4df; text-align: center; font-size: 15px; line-height: 1.5; }
+@media (max-width: 680px) {
+  .viewer-footer { padding: 6px; gap: 4px; }
+  .viewer-footer { display: grid; grid-template-columns: 1fr 1fr; }
+  .viewer-caption { grid-column: 1 / -1; grid-row: 1; font-size: 14px; padding: 6px; }
+  .viewer-frame img { max-height: 55vh; max-height: max(130px, 90dvh - 268px); }
 }
 
 /* Show that project images can be enlarged */
