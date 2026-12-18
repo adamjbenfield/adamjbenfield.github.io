@@ -1,0 +1,52 @@
+.audio-lab {
+  margin: 28px 0;
+  padding: clamp(14px, 2.5vw, 28px);
+  border: 1px solid #303946;
+  background: #14181d;
+  border-radius: 14px;
+  color: #eff4fc;
+  font: 16px/1.5 Arial,sans-serif;
+}
+.audio-lab * { box-sizing: border-box; }
+.lab-top, .lab-key, .lab-scale, .lab-presets, .lab-modes { display:flex; align-items:center; gap:10px; }
+.lab-top, .lab-scale { justify-content:space-between; }
+.lab-top small { color:#8ebaff; font:bold 11px Arial,sans-serif; letter-spacing:.13em; }
+.audio-lab .lab-top h3 { font:bold clamp(20px,3vw,26px)/1.2 Arial,sans-serif; margin:5px 0 0; }
+.audio-lab button {
+  color:#d4dfed; font:600 14px Arial,sans-serif; background:#101419;
+  border:1px solid #364353; padding:10px 14px; min-height:42px; border-radius:7px; cursor:pointer;
+}
+.audio-lab button:hover, .audio-lab button[aria-pressed=true] { border-color:#80b4ff; background:#1e324d; color:#f3f7ff; }
+.audio-lab .lab-play { background:#8dbaff; color:#081221; white-space:nowrap; }
+.lab-modes { margin:22px 0 16px; }
+.lab-modes button,.lab-presets button { flex:1; }
+.lab-layout { display:grid; grid-template-columns: minmax(0,1.8fr) minmax(280px,1fr); gap:26px; align-items:center; }
+.lab-scope { background:#090e15; border-radius:10px; padding:16px; border:1px solid #29313b; }
+.lab-key { font-size:13px; gap:18px; }
+.lab-key span::before { content:''; display:inline-block; width:14px; height:3px; background:currentColor; vertical-align:middle; margin-right:6px; }
+.lab-scale { color:#a0b3c8; font:12px monospace; }
+.lab-scope canvas { display:block; width:100%; height:clamp(165px,20vw,256px); margin:14px 0; }
+.lab-controls label { display:grid; grid-template-columns:1fr auto; align-items:center; font-weight:bold; font-size:15px; }
+.lab-controls output { color:#93bfff; font:14px monospace; }
+.lab-controls input { grid-column:1/-1; width:100%; height:34px; margin:5px 0 9px; accent-color:#8abaff; cursor:pointer; }
+.lab-note { border-top:1px solid #303946; padding-top:16px; margin-top:18px; font-size:15px; color:#bec8d6; }
+.lab-note strong { display:block; font-size:18px; margin-bottom:6px; }
+.lab-info { color:#aebaca; font-size:13px; margin-top:18px; }
+@media(max-width:800px) {
+  .lab-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .audio-lab button { padding:8px; font-size:13px; }
+  .lab-modes { gap:5px; margin:16px 0 12px; }
+  .lab-scope { padding:10px; }
+  .lab-key { gap:12px; font-size:12px; }
+  .lab-top small { font-size:10px; }
+  .lab-note { margin-top:12px; padding-top:10px; }
+}
+.lab-source { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between; color:#b5c3d6; margin-top:18px; font:13px Arial,sans-serif; }
+.lab-source select { margin-left:6px; padding:8px; background:#101419; color:#dbe8ff; border:1px solid #40516a; border-radius:6px; font:inherit; }
+.audio-lab .lab-play { min-width:82px; }
+.lab-source + .lab-modes { margin-top:14px; }
+
+
+.lab-balance { color:#b8cce6; font-size:14px; margin-bottom:12px; }
+.lab-presets button { padding-inline:6px; }
+
